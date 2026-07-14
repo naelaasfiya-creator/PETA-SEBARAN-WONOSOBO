@@ -22,12 +22,8 @@
         }
         </style>
         <title>PETA SEBARAN FASILITAS KESEHATAN DI KABUPATEN WONOSOBO</title>
-        </head>
+    </head>
     <body>
-<marquee behavior="scroll" direction="left" scrollamount="6" style="color: #ff0000; font-weight: bold; font-size: 22px; background-color: rgba(255, 255, 255, 0.85); padding: 12px 0px; position: absolute; top: 0; left: 0; z-index: 1000; width: 100%; border-bottom: 1px solid #ccc; box-shadow: 0px 2px 5px rgba(0,0,0,0.1);">
-            PETA SEBARAN FASILITAS KESEHATAN DI KABUPATEN WONOSOBO - NAELA HIDAYATI ASFIYA 11231010000096 - PEMINATAN BIOSTATISTIK
-        </marquee>
-
         <div id="map">
         </div>
         <script src="js/qgis2web_expressions.js"></script>
@@ -48,7 +44,7 @@
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-7.8043618891647695,109.37131504290163],[-7.16188451888594,110.15930552199602]]);
+        }).fitBounds([[-7.8043618891647695,109.11131680836311],[-7.16188451888594,110.41930375653453]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -484,7 +480,7 @@
                     </tr>\
                     <tr>\
                         <th scope="row">Foto</th>\
-                        <td>' + (feature.properties['Foto'] !== null ? autolinker.link(String(feature.properties['Foto']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td>' + (feature.properties['Foto'] !== null ? '<img src="images/' + String(feature.properties['Foto']).replace(/[\\/:]/g, '_').trim().replace(/'/g, '\'').replace(/"/g, '&quot;') + '">' : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">x</th>\
@@ -685,15 +681,28 @@
         });
         lay.addTo(map);
         setBounds();
-        resetLabels([layer_Faskes_2]);
+        var i = 0;
+        layer_Kabupaten_Wonosobo_1.eachLayer(function(layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['WADMKC'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['WADMKC']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_Kabupaten_Wonosobo_1'});
+            labels.push(layer);
+            totalMarkers += 1;
+              layer.added = true;
+              addLabel(layer, i);
+              i++;
+        });
+        resetLabels([layer_Kabupaten_Wonosobo_1,layer_Faskes_2]);
         map.on("zoomend", function(){
-            resetLabels([layer_Faskes_2]);
+            resetLabels([layer_Kabupaten_Wonosobo_1,layer_Faskes_2]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_Faskes_2]);
+            resetLabels([layer_Kabupaten_Wonosobo_1,layer_Faskes_2]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_Faskes_2]);
+            resetLabels([layer_Kabupaten_Wonosobo_1,layer_Faskes_2]);
         });
         </script>        
     </body>
